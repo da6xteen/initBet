@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: initbet-db
+    environment:
+      POSTGRES_DB: initbet
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - initbet-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: initbet-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - initbet-net
+
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/initbet
+      REDIS_URL: redis://redis:6379
+      PORT: 3001
+      NODE_ENV: development
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - initbet-net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+    depends_on:
+      - backend
+    networks:
+      - initbet-net
+
+networks:
+  initbet-net:
+    driver: bridge
+
+volumes:
+  postgres_data:

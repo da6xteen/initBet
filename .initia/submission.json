@@ -1,0 +1,12 @@
+{
+  "project_name": "InitBet",
+  "repo_url": "https://github.com/PLACEHOLDER/initbet",
+  "commit_sha": "PLACEHOLDER",
+  "rollup_chain_id": "initbet-1",
+  "deployed_address": "PLACEHOLDER",
+  "vm": "move",
+  "native_feature": "auto-signing",
+  "core_logic_path": "move/sources/prediction_market.move",
+  "native_feature_frontend_path": "frontend/app/components/AutoSigningSession.tsx",
+  "demo_video_url": "PLACEHOLDER"
+}

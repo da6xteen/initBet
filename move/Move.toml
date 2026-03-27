@@ -1,0 +1,12 @@
+[package]
+name = "initbet"
+version = "1.0.0"
+
+[addresses]
+initbet = "0x0B8D53EE5917A9B5BEF619092ADB8AC5F9014C1C"
+std = "0x1"
+initia_std = "0x1"
+
+[dependencies]
+MoveStdlib = { git = "https://github.com/initia-labs/movevm.git", subdir = "precompile/modules/move_stdlib", rev = "main" }
+InitiaStdlib = { git = "https://github.com/initia-labs/movevm.git", subdir = "precompile/modules/initia_stdlib", rev = "main" }

@@ -1,0 +1,31 @@
+{
+  "name": "initbet-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@initia/icons-react": "^2.1.0",
+    "@initia/initia.js": "^1.0.21",
+    "@initia/interwovenkit-react": "^2.4.6",
+    "@rainbow-me/rainbowkit": "^2.2.10",
+    "@tanstack/react-query": "^5.8.4",
+    "axios": "^1.6.0",
+    "next": "15.0.0",
+    "react": "19.0.0-rc-65a56d0e-20241020",
+    "react-dom": "19.0.0-rc-65a56d0e-20241020",
+    "typescript": "^5.2.2",
+    "viem": "^2.47.5",
+    "wagmi": "^3.5.0",
+    "zustand": "^4.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.9",
+    "@types/react": "^18.2.33",
+    "@types/react-dom": "^18.2.14"
+  }
+}
